@@ -56,9 +56,7 @@ function loadBots() {
 }
 
 function resolveToken(bot) {
-  if (bot.token) return bot.token;
-  const envName = `DISCORD_TOKEN_${String(bot.name || '').toUpperCase()}`;
-  return process.env[envName] || process.env.DISCORD_TOKEN;
+  return process.env.DISCORD_TOKEN;
 }
 
 function loadCommands(client) {

@@ -138,6 +138,16 @@ function shortError(text) {
 
 const AI_PROVIDERS = [
   {
+    label: 'Gemini',
+    keys: ['GEMINI_API_KEY', 'GOOGLE_API_KEY'],
+    prefixes: ['AIza', 'AQ.'],
+    native: 'gemini',
+    url: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
+    model: 'gemini-3.8-flash',
+    fallbacks: ['gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.5-flash-lite'],
+    prefer: [/flash/],
+  },
+  {
     label: 'Groq',
     keys: ['GROQ_API_KEY'],
     prefixes: ['gsk_'],
@@ -156,16 +166,6 @@ const AI_PROVIDERS = [
     tokenParam: 'max_completion_tokens',
     prefer: [/^grok-4-fast-non-reasoning$/, /^grok-4-fast/, /^grok-4/, /^grok-3-mini/, /^grok/],
     fallbacks: ['grok-4', 'grok-3-mini'],
-  },
-  {
-    label: 'Gemini',
-    keys: ['GEMINI_API_KEY', 'GOOGLE_API_KEY'],
-    prefixes: ['AIza', 'AQ.'],
-    native: 'gemini',
-    url: 'https://generativelanguage.googleapis.com/v1beta/openai/chat/completions',
-    model: 'gemini-3.8-flash',
-    fallbacks: ['gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.5-flash-lite'],
-    prefer: [/flash/],
   },
   {
     label: 'OpenRouter',
